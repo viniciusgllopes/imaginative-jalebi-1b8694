@@ -1,0 +1,3 @@
+/templateautocad /index.html 200
+/templateautocad/ /index.html 200
+/templateautocad/* /:splat 200
