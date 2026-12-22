@@ -176,3 +176,14 @@ footer p{color:#bdbdbd}
 .testimonial-card blockquote{margin:20px 0 8px;color:#fff;font:600 20px/1.45 Manrope,sans-serif}
 .testimonial-card p{margin:0;color:#d0d0d0;font-size:15px}
 @media(max-width:620px){.testimonials-grid{grid-template-columns:1fr;gap:12px}.testimonial-card{padding:20px}.testimonial-card blockquote{font-size:18px}}
+
+/* Destaque do produto e retratos dos depoimentos */
+.hero-computer{display:grid;place-items:center;min-height:0;aspect-ratio:1.32;margin:0;position:relative;isolation:isolate}
+.hero-computer:before{content:"";position:absolute;z-index:-1;inset:0;width:auto;aspect-ratio:auto;border-radius:0;background:radial-gradient(ellipse at 53% 57%,#b779292b 0%,#8c3c1220 30%,transparent 69%);filter:blur(14px)}
+.hero-computer:after{display:none}
+.hero-computer img{display:block;width:100%;height:auto;max-width:640px;filter:drop-shadow(0 24px 24px #0008);transition:transform .35s ease}
+@media(hover:hover){.hero-computer:hover img{transform:translateY(-4px)}}
+.testimonial-avatar{width:56px;height:56px;flex:0 0 56px;display:block;object-fit:cover;border-radius:50%;border:1px solid #806336}
+.testimonial-person h3{letter-spacing:0;font-weight:700}
+@media(max-width:620px){.hero-computer{max-width:480px;width:100%;margin:0 auto}.testimonial-avatar{width:48px;height:48px;flex-basis:48px}}
+@media(prefers-reduced-motion:reduce){.hero-computer img{transition:none;transform:none!important}}
