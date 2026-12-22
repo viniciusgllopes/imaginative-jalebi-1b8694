@@ -187,3 +187,21 @@ footer p{color:#bdbdbd}
 .testimonial-person h3{letter-spacing:0;font-weight:700}
 @media(max-width:620px){.hero-computer{max-width:480px;width:100%;margin:0 auto}.testimonial-avatar{width:48px;height:48px;flex-basis:48px}}
 @media(prefers-reduced-motion:reduce){.hero-computer img{transition:none;transform:none!important}}
+
+/* Movimento do destaque */
+.hero-computer{overflow:hidden}
+.hero-computer .hero-blueprint{position:absolute;inset:4% 0;width:100%;height:92%;color:#f6bb55;opacity:.24;z-index:0;pointer-events:none;mask-image:radial-gradient(ellipse at center,#000 25%,transparent 78%)}
+.hero-computer img{position:relative;z-index:1}
+.hero-computer .blueprint-dim{opacity:.65}
+@media(prefers-reduced-motion:no-preference){
+ .hero-computer img{animation:computerFloat 6s ease-in-out infinite}
+ .hero-computer .blueprint-lines{stroke-dasharray:1600;stroke-dashoffset:1600;animation:drawBlueprint 3s ease-out .2s forwards}
+ .hero-actions .button,.price-box .button{position:relative;overflow:hidden;isolation:isolate}
+ .hero-actions .button:after,.price-box .button:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#fff5 48%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+ .hero-actions .button:hover:after,.price-box .button:hover:after{animation:buttonShine .65s ease-out}
+}
+@keyframes computerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes drawBlueprint{to{stroke-dashoffset:0}}
+@keyframes buttonShine{to{transform:translateX(120%)}}
+@media(max-width:620px){.hero-computer .hero-blueprint{opacity:.19}}
+@media(prefers-reduced-motion:reduce){.hero-computer img,.hero-computer .blueprint-lines{animation:none;transform:none}.hero-computer .blueprint-lines{stroke-dasharray:none;stroke-dashoffset:0}}
